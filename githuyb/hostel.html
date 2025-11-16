@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusHostel - Student Accommodation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page { display: none; }
+        .active { display: block; }
+        .sidebar { transition: all 0.3s ease; }
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.active { transform: translateX(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-10">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-indigo-700 flex items-center">
+                <i class="fas fa-home mr-2"></i>NICTM-Hostel
+            </h1>
+            <div class="flex items-center space-x-4">
+                <button id="mobile-menu" class="md:hidden text-gray-600">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+                <nav class="hidden md:flex space-x-4">
+                    <button onclick="showPage('home')" class="text-gray-600 hover:text-indigo-600">Home</button>
+                    <button onclick="showPage('rooms')" class="text-gray-600 hover:text-indigo-600">Rooms</button>
+                    <button onclick="showPage('login')" class="text-gray-600 hover:text-indigo-600">Login</button>
+                    <button onclick="showPage('register')" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700">
+                        Register
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Sidebar -->
+    <div class="sidebar fixed inset-0 bg-white z-20 p-6 md:hidden">
+        <div class="flex justify-between items-center mb-8">
+            <h2 class="text-xl font-bold text-indigo-700">Menu</h2>
+            <button id="close-menu" class="text-gray-600">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+        <nav class="space-y-4">
+            <button onclick="showPage('home')" class="block w-full text-left py-2 text-gray-600 hover:text-indigo-600">
+                <i class="fas fa-home mr-2"></i>Home
+            </button>
+            <button onclick="showPage('rooms')" class="block w-full text-left py-2 text-gray-600 hover:text-indigo-600">
+                <i class="fas fa-bed mr-2"></i>Rooms
+            </button>
+            <button onclick="showPage('login')" class="block w-full text-left py-2 text-gray-600 hover:text-indigo-600">
+                <i class="fas fa-sign-in-alt mr-2"></i>Login
+            </button>
+            <button onclick="showPage('register')" class="block w-full text-left py-2 bg-indigo-600 text-white rounded-lg px-4 hover:bg-indigo-700">
+                <i class="fas fa-user-plus mr-2"></i>Register
+            </button>
+        </nav>
+    </div>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="bg-gradient-to-br from-blue-50 to-indigo-100 py-16">
+            <div class="container mx-auto px-4 text-center">
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">
+                    Comfortable Student Living
+                </h1>
+                <p class="text-lg md:text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+                    Book your perfect hostel room with our easy online registration system. 
+                    Safe, affordable, and convenient campus accommodation.
+                </p>
+                <div class="space-y-4 md:space-y-0 md:space-x-4">
+                    <button onclick="showPage('register')" class="bg-indigo-600 text-white px-8 py-3 rounded-lg hover:bg-indigo-700 text-lg w-full md:w-auto">
+                        Register Now
+                    </button>
+                    <button onclick="showPage('rooms')" class="border border-indigo-600 text-indigo-600 px-8 py-3 rounded-lg hover:bg-indigo-50 text-lg w-full md:w-auto">
+                        View Rooms
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="container mx-auto px-4 py-16">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">Why Choose NICTM-Hostel?</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-md text-center hover:shadow-lg transition-shadow">
+                    <div class="bg-indigo-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-user-check text-indigo-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Easy Registration</h3>
+                    <p class="text-gray-600">Simple online form with instant confirmation and tracking</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md text-center hover:shadow-lg transition-shadow">
+                    <div class="bg-indigo-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-bed text-indigo-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Multiple Room Types</h3>
+                    <p class="text-gray-600">Choose from singles, doubles, and self-contain rooms</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md text-center hover:shadow-lg transition-shadow">
+                    <div class="bg-indigo-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shield-alt text-indigo-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Secure Payments</h3>
+                    <p class="text-gray-600">Integrated payment system for hassle-free transactions</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats -->
+        <section class="bg-indigo-600 text-white py-12">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    <div>
+                        <p class="text-3xl font-bold">500+</p>
+                        <p class="text-indigo-200">Students Housed</p>
+                    </div>
+                    <div>
+                        <p class="text-3xl font-bold">4.8</p>
+                        <p class="text-indigo-200">Average Rating</p>
+                    </div>
+                    <div>
+                        <p class="text-3xl font-bold">50+</p>
+                        <p class="text-indigo-200">Rooms Available</p>
+                    </div>
+                    <div>
+                        <p class="text-3xl font-bold">24/7</p>
+                        <p class="text-indigo-200">Support</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Registration Page -->
+    <div id="register" class="page">
+        <div class="container mx-auto px-4 py-8">
+            <div class="max-w-2xl mx-auto bg-white p-6 md:p-8 rounded-xl shadow-md">
+                <div class="flex items-center mb-6">
+                    <button onclick="showPage('home')" class="text-indigo-600 hover:text-indigo-800 mr-4">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <h2 class="text-2xl font-bold text-gray-800">Student Registration</h2>
+                </div>
+                
+                <form id="registrationForm" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                Full Name *
+                            </label>
+                            <input
+                                type="text"
+                                id="fullName"
+                                required
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            />
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                Matric Number *
+                            </label>
+                            <input
+                                type="text"
+                                id="matricNumber"
+                                required
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                Department *
+                            </label>
+                            <select
+                                id="department"
+                                required
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            >
+                                <option value="">Select Department</option>
+                                <option value="Computer Science">Computer Science</option>
+                                <option value="Electrical Engineering">Electrical Engineering</option>
+                                <option value="Mechanical Engineering">Civil Engineering</option>
+                                <option value="Business Administration">Business Administration</option>
+                                <option value="Mass Communication">Mass Communication</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                Level *
+                            </label>
+                            <select
+                                id="level"
+                                required
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            >
+                                <option value="">Select Level</option>
+                                <option value="100">ND 1</option>
+                                <option value="200">ND 2</option>
+                                <option value="300">HND 1</option>
+                                <option value="400">HND 2</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                Phone Number *
+                            </label>
+                            <input
+                                type="tel"
+                                id="phone"
+                                required
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            />
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                Email *
+                            </label>
+                            <input
+                                type="email"
+                                id="email"
+                                required
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                Gender *
+                            </label>
+                            <select
+                                id="gender"
+                                required
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            >
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                Guardian Contact *
+                            </label>
+                            <input
+                                type="text"
+                                id="guardianContact"
+                                required
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Preferred Room Type *
+                        </label>
+                        <select
+                            id="roomType"
+                            required
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        >
+                            <option value="">Select Room Type</option>
+                            <option value="Single">Single Room - ₦50,000/semester</option>
+                            <option value="Double">Double Room - ₦35,000/semester</option>
+                            <option value="Self-Contain">Self-Contain - ₦80,000/semester</option>
+                            <option value="Standard">Standard - ₦25,000/semester</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Upload Passport Photo
+                        </label>
+                        <div class="border-2 border-dashed border-gray-300 rounded-md p-4 text-center">
+                            <i class="fas fa-cloud-upload-alt text-gray-400 text-2xl mb-2"></i>
+                            <p class="text-gray-500">Click to upload or drag and drop</p>
+                            <p class="text-gray-400 text-sm">PNG, JPG, JPEG (Max. 2MB)</p>
+                            <input
+                                type="file"
+                                id="passportPhoto"
+                                accept="image/*"
+                                class="hidden"
+                            />
+                            <button type="button" onclick="document.getElementById('passportPhoto').click()" class="mt-2 bg-gray-200 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-300">
+                                Choose File
+                            </button>
+                        </div>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="w-full bg-indigo-600 text-white py-3 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    >
+                        Register Now
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login" class="page">
+        <div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center py-12 px-4">
+            <div class="max-w-md w-full bg-white p-8 rounded-xl shadow-md">
+                <h2 class="text-2xl font-bold text-center text-gray-800 mb-8">Login to Your Account</h2>
+                
+                <div class="space-y-6">
+                    <!-- Student Login -->
+                    <div class="bg-indigo-50 p-6 rounded-lg">
+                        <h3 class="text-lg font-semibold text-indigo-700 mb-4 flex items-center">
+                            <i class="fas fa-user-graduate mr-2"></i> Student Login
+                        </h3>
+                        <form class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Matric Number</label>
+                                <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                                <input type="password" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <button type="button" onclick="loginAsStudent()" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700">
+                                Login as Student
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <!-- Admin Login -->
+                    <div class="bg-gray-100 p-6 rounded-lg">
+                        <h3 class="text-lg font-semibold text-gray-700 mb-4 flex items-center">
+                            <i class="fas fa-user-shield mr-2"></i> Admin Login
+                        </h3>
+                        <form class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Username</label>
+                                <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                                <input type="password" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <button type="button" onclick="loginAsAdmin()" class="w-full bg-gray-700 text-white py-2 px-4 rounded-md hover:bg-gray-800">
+                                Login as Admin
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <div class="text-center">
+                        <p class="text-gray-600">Don't have an account? 
+                            <button onclick="showPage('register')" class="text-indigo-600 hover:text-indigo-800 font-medium">Register here</button>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Available Rooms Page -->
+    <div id="rooms" class="page">
+        <div class="container mx-auto px-4 py-8">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">Available Rooms</h1>
+            <p class="text-gray-600 mb-8">Choose from our variety of comfortable and affordable room options</p>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Room 1 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="h-48 bg-indigo-100 flex items-center justify-center">
+                        <i class="fas fa-bed text-indigo-300 text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-semibold text-gray-800">Single Room</h3>
+                            <span class="bg-green-100 text-green-800 text-xs font-medium px-2 py-1 rounded-full">Available</span>
+                        </div>
+                        <p class="text-2xl font-bold text-indigo-600 mb-2">₦50,000</p>
+                        <p class="text-gray-600 mb-4">Per semester</p>
+                        
+                        <div class="space-y-2 mb-4">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Capacity:</span>
+                                <span class="font-medium">1 student</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Available:</span>
+                                <span class="font-medium text-green-600">5 of 10</span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-green-500 h-2 rounded-full" style="width: 50%"></div>
+                            </div>
+                        </div>
+
+                        <button class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700">
+                            Book Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Room 2 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="h-48 bg-blue-100 flex items-center justify-center">
+                        <i class="fas fa-bed text-blue-300 text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-semibold text-gray-800">Double Room</h3>
+                            <span class="bg-green-100 text-green-800 text-xs font-medium px-2 py-1 rounded-full">Available</span>
+                        </div>
+                        <p class="text-2xl font-bold text-indigo-600 mb-2">₦35,000</p>
+                        <p class="text-gray-600 mb-4">Per semester</p>
+                        
+                        <div class="space-y-2 mb-4">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Capacity:</span>
+                                <span class="font-medium">2 students</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Available:</span>
+                                <span class="font-medium text-green-600">8 of 15</span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-green-500 h-2 rounded-full" style="width: 53%"></div>
+                            </div>
+                        </div>
+
+                        <button class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700">
+                            Book Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Room 3 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="h-48 bg-purple-100 flex items-center justify-center">
+                        <i class="fas fa-bed text-purple-300 text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-semibold text-gray-800">Self-Contain</h3>
+                            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-1 rounded-full">Limited</span>
+                        </div>
+                        <p class="text-2xl font-bold text-indigo-600 mb-2">₦80,000</p>
+                        <p class="text-gray-600 mb-4">Per semester</p>
+                        
+                        <div class="space-y-2 mb-4">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Capacity:</span>
+                                <span class="font-medium">1 student</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Available:</span>
+                                <span class="font-medium text-yellow-600">2 of 5</span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-yellow-500 h-2 rounded-full" style="width: 40%"></div>
+                            </div>
+                        </div>
+
+                        <button class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700">
+                            Book Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Dashboard -->
+    <div id="student-dashboard" class="page">
+        <div class="container mx-auto px-4 py-8">
+            <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                <!-- Dashboard Header -->
+                <div class="bg-indigo-600 text-white p-6">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+                        <div>
+                            <h1 class="text-2xl font-bold">Student Dashboard</h1>
+                            <p class="text-indigo-200">Welcome back, <span id="student-name">John Doe</span></p>
+                        </div>
+                        <div class="mt-4 md:mt-0">
+                            <p class="text-indigo-200">Student ID: <span id="student-id">HST2023001</span></p>
+                            <button onclick="showPage('home')" class="text-indigo-100 hover:text-white mt-2">
+                                <i class="fas fa-sign-out-alt mr-1"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Content -->
+                <div class="p-6">
+                    <!-- Application Status -->
+                    <div class="mb-8">
+                        <h2 class="text-xl font-semibold text-gray-800 mb-4">Application Status</h2>
+                        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-clock text-yellow-500 text-xl mr-3"></i>
+                                <div>
+                                    <p class="font-medium text-yellow-800">Pending Approval</p>
+                                    <p class="text-yellow-700 text-sm">Your room application is under review</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Assigned Room -->
+                    <div class="mb-8">
+                        <h2 class="text-xl font-semibold text-gray-800 mb-4">Assigned Room</h2>
+                        <div class="bg-gray-100 rounded-lg p-4">
+                            <p class="text-gray-600">No room assigned yet. Your room will appear here once approved.</p>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-indigo-50 p-4 rounded-lg">
+                            <h3 class="font-semibold text-indigo-700 mb-2">Download Hostel Slip</h3>
+                            <p class="text-indigo-600 text-sm mb-3">Available after room assignment</p>
+                            <button class="bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                                Download
+                            </button>
+                        </div>
+                        
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <h3 class="font-semibold text-green-700 mb-2">Make Payment</h3>
+                            <p class="text-green-600 text-sm mb-3">Pay your hostel fees online</p>
+                            <button class="bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700">
+                                Pay Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="admin-dashboard" class="page">
+        <div class="container mx-auto px-4 py-8">
+            <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                <!-- Dashboard Header -->
+                <div class="bg-gray-800 text-white p-6">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+                        <div>
+                            <h1 class="text-2xl font-bold">Admin Dashboard</h1>
+                            <p class="text-gray-300">Hostel Management System</p>
+                        </div>
+                        <div class="mt-4 md:mt-0">
+                            <button onclick="showPage('home')" class="text-gray-300 hover:text-white">
+                                <i class="fas fa-sign-out-alt mr-1"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 p-6 bg-gray-50">
+                    <div class="bg-white p-4 rounded-lg shadow-sm">
+                        <p class="text-2xl font-bold text-indigo-600">142</p>
+                        <p class="text-gray-600">Total Students</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-sm">
+                        <p class="text-2xl font-bold text-green-600">24</p>
+                        <p class="text-gray-600">Available Rooms</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-sm">
+                        <p class="text-2xl font-bold text-yellow-600">18</p>
+                        <p class="text-gray-600">Pending Applications</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-sm">
+                        <p class="text-2xl font-bold text-red-600">5</p>
+                        <p class="text-gray-600">Maintenance Issues</p>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="p-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Quick Actions</h2>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                        <button class="bg-indigo-100 text-indigo-700 p-4 rounded-lg hover:bg-indigo-200 text-center">
+                            <i class="fas fa-plus-circle text-lg mb-2"></i>
+                            <p class="font-medium">Add Room</p>
+                        </button>
+                        <button class="bg-green-100 text-green-700 p-4 rounded-lg hover:bg-green-200 text-center">
+                            <i class="fas fa-users text-lg mb-2"></i>
+                            <p class="font-medium">View Students</p>
+                        </button>
+                        <button class="bg-yellow-100 text-yellow-700 p-4 rounded-lg hover:bg-yellow-200 text-center">
+                            <i class="fas fa-tasks text-lg mb-2"></i>
+                            <p class="font-medium">Applications</p>
+                        </button>
+                        <button class="bg-purple-100 text-purple-700 p-4 rounded-lg hover:bg-purple-200 text-center">
+                            <i class="fas fa-file-export text-lg mb-2"></i>
+                            <p class="font-medium">Export Data</p>
+                        </button>
+                    </div>
+
+                    <!-- Recent Applications -->
+                    <div class="bg-white border border-gray-200 rounded-lg overflow-hidden">
+                        <div class="bg-gray-50 px-4 py-3 border-b border-gray-200">
+                            <h3 class="font-semibold text-gray-800">Recent Applications</h3>
+                        </div>
+                        <div class="divide-y divide-gray-200">
+                            <div class="px-4 py-3 flex justify-between items-center">
+                                <div>
+                                    <p class="font-medium">John Doe</p>
+                                    <p class="text-sm text-gray-600">Computer Science - 300 Level</p>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button class="bg-green-100 text-green-700 px-3 py-1 rounded text-sm hover:bg-green-200">Approve</button>
+                                    <button class="bg-red-100 text-red-700 px-3 py-1 rounded text-sm hover:bg-red-200">Reject</button>
+                                </div>
+                            </div>
+                            <div class="px-4 py-3 flex justify-between items-center">
+                                <div>
+                                    <p class="font-medium">Jane Smith</p>
+                                    <p class="text-sm text-gray-600">Electrical Engineering - 200 Level</p>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button class="bg-green-100 text-green-700 px-3 py-1 rounded text-sm hover:bg-green-200">Approve</button>
+                                    <button class="bg-red-100 text-red-700 px-3 py-1 rounded text-sm hover:bg-red-200">Reject</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">CampusHostel</h3>
+                    <p class="text-gray-400">Providing comfortable and affordable accommodation for students since 2010.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><button onclick="showPage('home')" class="hover:text-white">Home</button></li>
+                        <li><button onclick="showPage('rooms')" class="hover:text-white">Rooms</button></li>
+                        <li><button onclick="showPage('register')" class="hover:text-white">Register</button></li>
+                        <li><button onclick="showPage('login')" class="hover:text-white">Login</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center"><i class="fas fa-map-marker-alt mr-2"></i> University Campus, Admin Block</li>
+                        <li class="flex items-center"><i class="fas fa-phone mr-2"></i> +234 800 123 4567</li>
+                        <li class="flex items-center"><i class="fas fa-envelope mr-2"></i> info@campushostel.com</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Connect With Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400">
+                <p>&copy; 2023 CampusHostel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Close mobile menu if open
+            document.querySelector('.sidebar').classList.remove('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu').addEventListener('click', function() {
+            document.querySelector('.sidebar').classList.add('active');
+        });
+
+        document.getElementById('close-menu').addEventListener('click', function() {
+            document.querySelector('.sidebar').classList.remove('active');
+        });
+
+        // Form submission
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Generate student ID
+            const studentId = 'HST' + new Date().getTime();
+            
+            // Show success message
+            alert(`Registration Successful!\nYour Student ID: ${studentId}\nYou can now login to track your application.`);
+            
+            // Redirect to login page
+            showPage('login');
+        });
+
+        // Login functions
+        function loginAsStudent() {
+            alert('Student login functionality would connect to backend in a real application.');
+            showPage('student-dashboard');
+        }
+
+        function loginAsAdmin() {
+            alert('Admin login functionality would connect to backend in a real application.');
+            showPage('admin-dashboard');
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            showPage('home');
+        });
+    </script>
+</body>
+</html>
